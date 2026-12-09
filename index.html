@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Secret Santa — Blind Gift Exchange</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            festive: ['"Mountains of Christmas"', 'cursive'],
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            evergreen: {
+              950: '#04100c',
+              900: '#071a14',
+              800: '#0f2e24',
+              700: '#164234',
+            },
+            crimson: {
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#b91c1c',
+              800: '#991b1b',
+              900: '#7f1d1d',
+            },
+            gold: {
+              200: '#fef08a',
+              300: '#fde047',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background: radial-gradient(circle at 50% 0%, #0f2e24 0%, #071a14 55%, #030b08 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Frosted Glassmorphism Card */
+    .glass-card {
+      background: rgba(7, 26, 20, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .gold-glow {
+      box-shadow: 0 0 32px rgba(251, 191, 36, 0.24), inset 0 0 14px rgba(251, 191, 36, 0.08);
+    }
+
+    /* Twinkling Top Fairy Lights */
+    .fairy-bulb {
+      animation: bulbTwinkle 2s infinite ease-in-out alternate;
+    }
+    .fairy-bulb:nth-child(2n) { animation-delay: 0.5s; }
+    .fairy-bulb:nth-child(3n) { animation-delay: 1.0s; }
+    .fairy-bulb:nth-child(4n) { animation-delay: 1.5s; }
+
+    @keyframes bulbTwinkle {
+      0% { opacity: 0.45; transform: scale(0.9); filter: brightness(0.8); }
+      100% { opacity: 1; transform: scale(1.15); filter: brightness(1.4); }
+    }
+
+    /* Tactile 3D Gift Box Styling & Animations */
+    .gift-stage-wrapper {
+      perspective: 900px;
+    }
+
+    .gift-box-3d {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+
+    .gift-box-3d:hover {
+      transform: translateY(-6px) scale(1.03);
+    }
+
+    .gift-box-3d:active {
+      transform: scale(0.97);
+    }
+
+    .gift-idle-float {
+      animation: gentleFloat 3.2s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(1deg); }
+    }
+
+    @keyframes giftShakeWobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-7deg) scale(1.05); }
+      40% { transform: rotate(7deg) scale(1.07); }
+      60% { transform: rotate(-5deg) scale(1.05); }
+      80% { transform: rotate(5deg) scale(1.04); }
+    }
+    .animate-gift-wobble {
+      animation: giftShakeWobble 0.65s ease-in-out;
+    }
+
+    @keyframes lidPopFly {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+      45% { transform: translateY(-75px) rotate(-16deg) scale(1.04); opacity: 1; }
+      100% { transform: translateY(-160px) rotate(-32deg) scale(0.75); opacity: 0; }
+    }
+    .animate-lid-fly {
+      animation: lidPopFly 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes goldenSunburst {
+      0% { transform: translate(-50%, -50%) rotate(0deg) scale(0.4); opacity: 0; }
+      35% { opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) rotate(90deg) scale(1.5); opacity: 0; }
+    }
+    .sunburst-rays {
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(251, 191, 36, 0.55) 0deg 12deg,
+        transparent 12deg 24deg
+      );
+      animation: goldenSunburst 1.4s ease-out forwards;
+    }
+
+    @keyframes popRevealCard {
+      0% { transform: scale(0.72) translateY(24px); opacity: 0; }
+      75% { transform: scale(1.03) translateY(-4px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .animate-pop-reveal {
+      animation: popRevealCard 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #04100c; }
+    ::-webkit-scrollbar-thumb { background: #164234; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #fbbf24; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-400 selection:text-evergreen-950 relative">
+
+  <!-- Snowfall & Confetti Canvas -->
+  <canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
+
+  <!-- Twinkling Top Fairy Lights Bar -->
+  <div id="fairyLightsBar" class="w-full overflow-hidden pointer-events-none select-none z-20 relative h-9 flex items-start justify-around px-2 border-b border-gold-400/15 bg-evergreen-950/75"></div>
+
+  <!-- Header -->
+  <header class="relative z-20 max-w-2xl mx-auto px-4 pt-5 pb-3 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-crimson-600 to-crimson-800 border border-gold-400/50 flex items-center justify-center shadow-lg">
+        <span class="text-2xl" role="img" aria-label="Santa">🎅</span>
+      </div>
+      <div>
+        <h1 class="font-festive text-3xl sm:text-4xl text-gold-400 tracking-wide leading-none drop-shadow">
+          Secret Santa
+        </h1>
+        <p class="text-[11px] text-emerald-200/75 tracking-widest uppercase font-semibold mt-0.5">
+          100% Blind Gift Exchange
+        </p>
+      </div>
+    </div>
+
+    <!-- Sound On/Off Toggle -->
+    <button id="soundToggleBtn" onclick="toggleSound()"
+      class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-evergreen-800/90 hover:bg-evergreen-700 border border-gold-400/35 text-gold-300 text-xs sm:text-sm font-semibold transition shadow-md active:scale-95"
+      title="Toggle Sound Effects">
+      <span id="soundIcon" class="text-base">🔊</span>
+      <span id="soundLabel">Sound On</span>
+    </button>
+  </header>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-full max-w-sm px-4"></div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="relative z-20 max-w-2xl mx-auto px-4 pb-16 pt-2">
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: ORGANIZER SETUP (ADD NAMES ONLY — NO PINS/DUMMY)  -->
+    <!-- ========================================================= -->
+    <section id="setupView" class="space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-8 space-y-6">
+        <div class="text-center space-y-1.5">
+          <span class="inline-block px-3 py-1 rounded-full bg-crimson-800/80 border border-gold-400/35 text-gold-300 text-[11px] font-bold uppercase tracking-wider">
+            🎄 North Pole Workshop
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">
+            Add Your Participants
+          </h2>
+          <p class="text-xs sm:text-sm text-emerald-100/75 max-w-md mx-auto">
+            Enter everyone’s names (including yours!). When you seal the boxes, each person gets a private link—even you won't see who drew whom.
+          </p>
+        </div>
+
+        <!-- Add Name Input Form -->
+        <form onsubmit="handleAddParticipant(event)" class="flex gap-2.5">
+          <input id="participantInput" type="text" placeholder="Enter a name..." maxlength="28" autocomplete="off"
+            class="flex-1 px-4 py-3.5 rounded-2xl bg-evergreen-950/90 border border-emerald-500/35 text-white placeholder-emerald-400/50 focus:outline-none focus:border-gold-400 transition text-sm sm:text-base" />
+          <button type="submit"
+            class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-evergreen-950 font-bold text-sm sm:text-base shadow-lg transition active:scale-95 shrink-0">
+            + Add
+          </button>
+        </form>
+
+        <!-- Added Participants Counter & Removable Pill Badges -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider border-b border-gold-400/15 pb-2">
+            <span class="text-gold-300">Participants (<span id="participantCount">0</span>)</span>
+            <span id="minRequirementHint" class="text-emerald-300/70">Add at least 3 people</span>
+          </div>
+
+          <div id="participantsPillContainer" class="min-h-[88px] flex flex-wrap items-start content-start gap-2.5">
+            <!-- Empty state or removable pill badges injected here -->
+          </div>
+        </div>
+
+        <!-- Shuffle & Seal Gift Boxes Button -->
+        <div class="pt-1">
+          <button id="shuffleSealBtn" onclick="shuffleAndSealBoxes()" disabled
+            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-crimson-700 via-crimson-600 to-crimson-700 hover:from-crimson-600 hover:to-crimson-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-base sm:text-lg shadow-xl border border-gold-400/50 transition transform active:scale-[0.99] flex items-center justify-center gap-2.5">
+            <span class="text-xl">🎁</span>
+            <span>Shuffle &amp; Seal Gift Boxes</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: SEALED LINKS DASHBOARD (100% BLIND TO ORGANIZER)  -->
+    <!-- ========================================================= -->
+    <section id="sealedLinksView" class="hidden space-y-5 animate-pop-reveal">
+      <div class="glass-card gold-glow rounded-3xl p-5 sm:p-8 space-y-6 border border-gold-400/45">
+        <div class="text-center space-y-2">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold uppercase tracking-wider">
+            <span>🔒</span>
+            <span>All Boxes Shuffled &amp; Sealed</span>
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-gold-300">
+            Send Each Person Their Link
+          </h2>
+          <p class="text-xs sm:text-sm text-emerald-100/80 max-w-md mx-auto">
+            Every match is sealed inside its own private link. Tap <strong>Send via WhatsApp</strong> next to each friend’s name—and tap <strong>Open My Box</strong> on your own row!
+          </p>
+        </div>
+
+        <!-- Progress Pill -->
+        <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-evergreen-950/85 border border-gold-400/20 text-xs">
+          <span class="text-emerald-200/80 font-medium">Delivery Progress</span>
+          <span id="sentProgressLabel" class="font-bold text-gold-300">0 of 0 Sent</span>
+        </div>
+
+        <!-- Individual Sealed Participant Cards -->
+        <div id="sealedLinksList" class="space-y-3">
+          <!-- Sealed participant rows injected here -->
+        </div>
+
+        <!-- Start New Draw Footer -->
+        <div class="pt-3 border-t border-gold-400/15 flex justify-center">
+          <button onclick="openResetConfirmModal()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-rose-300/85 hover:text-white hover:bg-crimson-800/50 transition">
+            <span>🔄</span>
+            <span>Start New Draw</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: PERSONAL GIFT BOX UNBOXING VIEW (`#box=...`)      -->
+    <!-- ========================================================= -->
+    <section id="unboxingView" class="hidden space-y-6">
+      <div class="glass-card gold-glow rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden border border-gold-400/45">
+        <!-- Ambient Top Glow -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-72 h-24 bg-gold-400/15 blur-3xl pointer-events-none"></div>
+
+        <!-- Personal Greeting -->
+        <div class="space-y-2 relative z-10">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-crimson-800/85 border border-gold-400/40 text-gold-300 text-xs font-bold uppercase tracking-wider">
+            ✨ North Pole Express Delivery
+          </span>
+          <h2 class="font-festive text-4xl sm:text-5xl text-gold-400 drop-shadow pt-1">
+            Ho Ho Ho, <span id="giverDisplayName" class="text-white">Friend</span>!
+          </h2>
+          <p id="unboxSubtitle" class="text-sm sm:text-base text-emerald-100/85 max-w-md mx-auto">
+            Your Secret Santa gift box is ready. Tap the wrapped box below to reveal who you're gifting!
+          </p>
+        </div>
+
+        <!-- STAGE A: INTERACTIVE 3D GIFT BOX -->
+        <div id="giftBoxStage" class="py-10 sm:py-12 relative flex flex-col items-center justify-center gift-stage-wrapper">
+          <!-- Golden Sunburst Rays (Triggers on open) -->
+          <div id="sunburstGlow" class="hidden absolute top-1/2 left-1/2 w-80 h-80 sm:w-96 sm:h-96 rounded-full sunburst-rays pointer-events-none"></div>
+
+          <button id="interactiveGiftBtn" type="button" onclick="triggerGiftUnboxing()"
+            aria-label="Open your Secret Santa gift box"
+            class="gift-box-3d gift-idle-float relative w-44 h-44 sm:w-52 sm:h-52 focus:outline-none cursor-pointer group">
+
+            <!-- Gift Box Lid + Ribbon Bow -->
+            <div id="giftLid3D" class="absolute top-2 -left-2.5 w-49 sm:w-57 h-12 sm:h-14 rounded-2xl bg-gradient-to-r from-crimson-600 via-crimson-500 to-crimson-700 border-2 border-gold-400 shadow-2xl z-20 flex items-center justify-center">
+              <!-- Vertical Gold Ribbon on Lid -->
+              <div class="w-8 sm:w-9 h-full bg-gradient-to-b from-gold-300 via-gold-400 to-gold-500 shadow-inner"></div>
+              <!-- 3D Double Ribbon Bow -->
+              <div class="absolute -top-7 flex items-center justify-center pointer-events-none">
+                <span class="w-9 h-7 rounded-full border-[5px] border-gold-300 bg-gold-400/20 -rotate-15 shadow-md"></span>
+                <span class="w-4 h-4 rounded-full bg-gold-300 border-2 border-gold-600 -mx-1.5 z-10 shadow"></span>
+                <span class="w-9 h-7 rounded-full border-[5px] border-gold-300 bg-gold-400/20 rotate-15 shadow-md"></span>
+              </div>
+            </div>
+
+            <!-- Gift Box Base -->
+            <div class="absolute top-13 sm:top-15 left-0 w-44 sm:w-52 h-32 sm:h-36 rounded-b-3xl bg-gradient-to-b from-crimson-700 via-crimson-800 to-crimson-900 border-2 border-gold-400/80 shadow-[0_22px_40px_rgba(0,0,0,0.65)] flex items-center justify-center overflow-hidden">
+              <!-- Vertical Gold Ribbon -->
+              <div class="w-8 sm:w-9 h-full bg-gradient-to-r from-gold-500 via-gold-300 to-gold-500 shadow-md z-10"></div>
+              <!-- Horizontal Gold Ribbon -->
+              <div class="absolute inset-x-0 h-7 sm:h-8 bg-gradient-to-b from-gold-300 via-gold-400 to-gold-500 opacity-95 shadow"></div>
+              <!-- Center Sparkle Tag -->
+              <div class="z-20 w-11 h-11 rounded-full bg-evergreen-950 border-2 border-gold-300 flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                <span class="text-xl">🎁</span>
+              </div>
+            </div>
+          </button>
+
+          <p id="tapPromptText" class="mt-6 text-xs sm:text-sm font-bold uppercase tracking-widest text-gold-300 animate-pulse">
+            ✨ Tap the Gift Box to Open ✨
+          </p>
+        </div>
+
+        <!-- STAGE B: REVEALED RECIPIENT KEEPSAKE CARD -->
+        <div id="revealedRecipientStage" class="hidden pt-6 pb-2 space-y-6 animate-pop-reveal relative z-10">
+          <div class="max-w-md mx-auto rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-crimson-700 via-crimson-800 to-evergreen-950 border-2 border-gold-400 shadow-[0_20px_50px_rgba(0,0,0,0.65)] space-y-3 relative overflow-hidden">
+            <div class="text-3xl sm:text-4xl">🦌🎄✨</div>
+            <p class="text-xs sm:text-sm uppercase tracking-widest text-gold-200/90 font-semibold">
+              You are Secret Santa for:
+            </p>
+            <h3 id="receiverDisplayName" class="font-serif text-3xl sm:text-5xl font-bold text-gold-300 tracking-wide drop-shadow-md break-words">
+              Recipient
+            </h3>
+            <div class="pt-2">
+              <span class="inline-block px-3.5 py-1.5 rounded-xl bg-black/35 border border-gold-400/30 text-xs text-amber-100/90">
+                🤫 Shhh! Keep it a secret until gift day!
+              </span>
+            </div>
+          </div>
+
+          <div class="flex justify-center">
+            <button type="button" onclick="replayCelebration()"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-evergreen-800/90 hover:bg-evergreen-700 border border-gold-400/35 text-gold-300 text-xs sm:text-sm font-semibold transition active:scale-95">
+              <span>🎉</span>
+              <span>Replay Confetti &amp; Chimes</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Host Your Own Secret Santa Subtle Link -->
+      <div class="text-center pt-1">
+        <button type="button" onclick="hostOwnSecretSanta()"
+          class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-emerald-300/75 hover:text-gold-300 underline underline-offset-4 transition py-2 px-4">
+          <span>🎅</span>
+          <span>Host Your Own Secret Santa</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- CUSTOM CONFIRMATION MODAL (FOR "START NEW DRAW")          -->
+  <!-- ========================================================= -->
+  <div id="confirmResetModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-card rounded-3xl max-w-sm w-full p-6 text-center space-y-5 border border-gold-400/40 animate-pop-reveal">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-crimson-800/80 border border-gold-400/40 flex items-center justify-center text-2xl">
+        🔄
+      </div>
+      <div class="space-y-1.5">
+        <h3 class="font-serif text-xl font-bold text-white">Start a Brand New Draw?</h3>
+        <p class="text-xs sm:text-sm text-emerald-100/75">
+          This will clear the current sealed links so you can enter a new list of participants.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" onclick="closeResetConfirmModal()"
+          class="py-3 px-4 rounded-xl bg-evergreen-800 hover:bg-evergreen-700 text-emerald-100 font-semibold text-sm transition">
+          Cancel
+        </button>
+        <button type="button" onclick="confirmResetDraw()"
+          class="py-3 px-4 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-bold text-sm shadow-lg transition">
+          Yes, Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION ENGINE                             -->
+  <!-- ========================================================= -->
+  <script>
+    /**
+     * 1. SELF-CONTAINED WEB AUDIO API FESTIVE SOUND SYNTHESIZER
+     */
+    class FestiveAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+
+      initContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playNote(freq, duration = 0.25, delay = 0, volume = 0.11, wave = 'sine') {
+        if (this.muted) return;
+        this.initContext();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = wave;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.04);
+      }
+
+      playSleighBellTap() {
+        this.playNote(1318.51, 0.22, 0, 0.08, 'sine');
+        this.playNote(1975.53, 0.18, 0.03, 0.04, 'triangle');
+      }
+
+      playSleighBellsJingle() {
+        const bellFreqs = [2637, 3136, 3951, 4698];
+        for (let shake = 0; shake < 3; shake++) {
+          bellFreqs.forEach((f, idx) => {
+            this.playNote(f + idx * 35, 0.14, shake * 0.16 + idx * 0.012, 0.038, 'sine');
+          });
+        }
+      }
+
+      playTriumphantFanfare() {
+        // Joyful ascending holiday chime arpeggio
+        const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98];
+        notes.forEach((freq, i) => {
+          this.playNote(freq, 0.65, i * 0.075, 0.13, 'sine');
+          this.playNote(freq * 1.5, 0.45, i * 0.075 + 0.02, 0.035, 'triangle');
+        });
+        setTimeout(() => this.playSleighBellsJingle(), 260);
+      }
+    }
+
+    const sfx = new FestiveAudioEngine();
+
+    function toggleSound() {
+      sfx.muted = !sfx.muted;
+      document.getElementById('soundIcon').textContent = sfx.muted ? '🔇' : '🔊';
+      document.getElementById('soundLabel').textContent = sfx.muted ? 'Muted' : 'Sound On';
+      if (!sfx.muted) sfx.playSleighBellTap();
+    }
+
+    /**
+     * 2. UTF-8 SAFE BASE64 URL ENCODING / DECODING
+     */
+    function encodeBoxPayload(payloadObj) {
+      const json = JSON.stringify(payloadObj);
+      const bytes = new TextEncoder().encode(json);
+      let binary = '';
+      bytes.forEach(b => binary += String.fromCharCode(b));
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeBoxPayload(hashToken) {
+      let b64 = hashToken.replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const binary = atob(b64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      const json = new TextDecoder().decode(bytes);
+      return JSON.parse(json);
+    }
+
+    /**
+     * 3. DERANGEMENT SHUFFLE (GUARANTEES NOBODY DRAWS THEMSELVES)
+     */
+    function createDerangement(names) {
+      const n = names.length;
+      if (n < 3) return null;
+
+      const indices = Array.from({ length: n }, (_, i) => i);
+      let isValid = false;
+
+      while (!isValid) {
+        // Fisher-Yates shuffle
+        for (let i = n - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [indices[i], indices[j]] = [indices[j], indices[i]];
+        }
+        isValid = indices.every((targetIdx, idx) => targetIdx !== idx);
+      }
+
+      return indices;
+    }
+
+    /**
+     * 4. APPLICATION STATE (STARTS COMPLETELY EMPTY)
+     */
+    const state = {
+      participants: [],     // List of participant names (strings)
+      sealedLinks: [],      // Array of { giver, url, sent } — NEVER stores receiver in plain view
+      activeBox: null,      // { giver, receiver } when viewing #box=...
+      isUnboxed: false
+    };
+
+    /**
+     * 5. VIEW 1: ORGANIZER SETUP HANDLERS
+     */
+    function handleAddParticipant(event) {
+      event.preventDefault();
+      const input = document.getElementById('participantInput');
+      const rawName = input.value.trim().replace(/\s+/g, ' ');
+      if (!rawName) return;
+
+      // Prevent duplicate names (case-insensitive)
+      if (state.participants.some(p => p.toLowerCase() === rawName.toLowerCase())) {
+        showToast('That name is already in your list!', 'error');
+        return;
+      }
+
+      state.participants.push(rawName);
+      input.value = '';
+      input.focus();
+
+      sfx.playSleighBellTap();
+      renderParticipantPills();
+    }
+
+    function removeParticipant(index) {
+      state.participants.splice(index, 1);
+      sfx.playNote(440, 0.14, 0, 0.06);
+      renderParticipantPills();
+    }
+
+    function renderParticipantPills() {
+      const container = document.getElementById('participantsPillContainer');
+      const countEl = document.getElementById('participantCount');
+      const hintEl = document.getElementById('minRequirementHint');
+      const sealBtn = document.getElementById('shuffleSealBtn');
+
+      const count = state.participants.length;
+      countEl.textContent = count;
+      sealBtn.disabled = count < 3;
+
+      if (count >= 3) {
+        hintEl.textContent = 'Ready to shuffle & seal!';
+        hintEl.className = 'text-emerald-300 font-bold';
+      } else {
+        const remaining = 3 - count;
+        hintEl.textContent = `Add ${remaining} more ${remaining === 1 ? 'person' : 'people'}`;
+        hintEl.className = 'text-emerald-300/70';
+      }
+
+      if (count === 0) {
+        container.innerHTML = `
+          <div class="w-full py-6 text-center rounded-2xl border border-dashed border-emerald-500/25 text-emerald-300/55 text-xs sm:text-sm">
+            No participants yet. Type a name above and tap <strong>+ Add</strong>.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.participants.map((name, idx) => `
+        <span class="inline-flex items-center gap-2 pl-3.5 pr-2 py-2 rounded-full bg-evergreen-950/90 border border-gold-400/35 text-white text-xs sm:text-sm font-medium shadow-md">
+          <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+          <span>${escapeHtml(name)}</span>
+          <button type="button" onclick="removeParticipant(${idx})" aria-label="Remove ${escapeHtml(name)}"
+            class="w-6 h-6 rounded-full bg-crimson-800/75 hover:bg-crimson-600 text-rose-200 hover:text-white flex items-center justify-center text-xs font-bold transition">
+            ✕
+          </button>
+        </span>
+      `).join('');
+    }
+
+    function shuffleAndSealBoxes() {
+      if (state.participants.length < 3) return;
+
+      const derangement = createDerangement(state.participants);
+      const baseUrl = window.location.origin + window.location.pathname;
+
+      // Build sealed individual links and immediately discard plain-text pairings from organizer UI state
+      state.sealedLinks = state.participants.map((giver, idx) => {
+        const receiver = state.participants[derangement[idx]];
+        const token = encodeBoxPayload({ giver, receiver });
+        return {
+          giver,
+          url: `${baseUrl}#box=${token}`,
+          sent: false
+        };
+      });
+
+      sfx.playTriumphantFanfare();
+      triggerConfettiBurst();
+      showToast('🔒 All gift boxes shuffled & sealed!');
+
+      renderSealedLinksView();
+    }
+
+    /**
+     * 6. VIEW 2: SEALED LINKS VIEW (100% BLIND ORGANIZER DASHBOARD)
+     */
+    function renderSealedLinksView() {
+      document.getElementById('setupView').classList.add('hidden');
+      document.getElementById('unboxingView').classList.add('hidden');
+      document.getElementById('sealedLinksView').classList.remove('hidden');
+
+      const sentCount = state.sealedLinks.filter(item => item.sent).length;
+      document.getElementById('sentProgressLabel').textContent = `${sentCount} of ${state.sealedLinks.length} Sent`;
+
+      const listEl = document.getElementById('sealedLinksList');
+      listEl.innerHTML = state.sealedLinks.map((item, idx) => {
+        const waText = encodeURIComponent(
+          `🎅 Ho Ho Ho ${item.giver}! 🎄\n\nHere is your private Secret Santa gift box link. Tap it to unwrap who you are gifting:\n${item.url}`
+        );
+        const waHref = `https://wa.me/?text=${waText}`;
+
+        return `
+          <div class="p-4 rounded-2xl bg-evergreen-950/90 border ${item.sent ? 'border-emerald-400/45' : 'border-gold-400/25'} transition space-y-3">
+            <!-- Top Row: Name + Sealed/Sent Badges -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-crimson-700 to-crimson-900 border border-gold-400/40 flex items-center justify-center text-white font-bold text-sm shrink-0">
+                  ${escapeHtml(item.giver.charAt(0).toUpperCase())}
+                </div>
+                <span class="font-serif text-lg sm:text-xl font-bold text-white truncate">
+                  ${escapeHtml(item.giver)}
+                </span>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${item.sent ? `
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold">
+                    ✓ Sent
+                  </span>
+                ` : ''}
+                <span class="px-2.5 py-1 rounded-full bg-gold-400/15 border border-gold-400/35 text-gold-300 text-[11px] font-bold">
+                  🔒 Sealed
+                </span>
+              </div>
+            </div>
+
+            <!-- Action Buttons Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <!-- Primary 1-Tap WhatsApp Share -->
+              <a href="${waHref}" target="_blank" rel="noopener noreferrer" onclick="markLinkSent(${idx})"
+                class="py-3 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-md transition active:scale-95 flex items-center justify-center gap-1.5">
+                <span>💬</span>
+                <span>Send via WhatsApp</span>
+              </a>
+
+              <!-- Secondary Copy Link -->
+              <button type="button" onclick="copyParticipantLink(${idx})"
+                class="py-3 px-3.5 rounded-xl bg-evergreen-800 hover:bg-evergreen-700 border border-gold-400/30 text-gold-200 font-semibold text-xs sm:text-sm transition active:scale-95 flex items-center justify-center gap-1.5">
+                <span>📋</span>
+                <span>Copy Link</span>
+              </button>
+
+              <!-- Open My Box (For Organizer's Own Row) -->
+              <button type="button" onclick="openOwnBox(${idx})"
+                class="py-3 px-3.5 rounded-xl bg-crimson-800/80 hover:bg-crimson-700 border border-gold-400/35 text-gold-300 font-semibold text-xs sm:text-sm transition active:scale-95 flex items-center justify-center gap-1.5">
+                <span>🎁</span>
+                <span>Open My Box</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function markLinkSent(idx) {
+      if (!state.sealedLinks[idx]) return;
+      state.sealedLinks[idx].sent = true;
+      sfx.playSleighBellTap();
+      renderSealedLinksView();
+    }
+
+    function copyParticipantLink(idx) {
+      const item = state.sealedLinks[idx];
+      if (!item) return;
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = item.url;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      item.sent = true;
+      sfx.playSleighBellTap();
+      showToast(`📋 Copied ${item.giver}'s private link!`);
+      renderSealedLinksView();
+    }
+
+    function openOwnBox(idx) {
+      const item = state.sealedLinks[idx];
+      if (!item) return;
+      sfx.playSleighBellTap();
+      window.location.href = item.url;
+    }
+
+    function openResetConfirmModal() {
+      sfx.playSleighBellTap();
+      const modal = document.getElementById('confirmResetModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetConfirmModal() {
+      const modal = document.getElementById('confirmResetModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetDraw() {
+      closeResetConfirmModal();
+      state.participants = [];
+      state.sealedLinks = [];
+      document.getElementById('sealedLinksView').classList.add('hidden');
+      document.getElementById('setupView').classList.remove('hidden');
+      renderParticipantPills();
+      sfx.playSleighBellTap();
+      showToast('✨ Ready for a brand new draw!');
+    }
+
+    /**
+     * 7. VIEW 3: PERSONAL GIFT BOX UNBOXING VIEW (`#box=...`)
+     */
+    function renderPersonalUnboxingView(boxData) {
+      state.activeBox = boxData;
+      state.isUnboxed = false;
+
+      document.getElementById('setupView').classList.add('hidden');
+      document.getElementById('sealedLinksView').classList.add('hidden');
+      document.getElementById('unboxingView').classList.remove('hidden');
+
+      document.getElementById('giverDisplayName').textContent = boxData.giver;
+      document.getElementById('receiverDisplayName').textContent = boxData.receiver;
+
+      // Reset interactive box state
+      document.getElementById('giftBoxStage').classList.remove('hidden');
+      document.getElementById('revealedRecipientStage').classList.add('hidden');
+      document.getElementById('sunburstGlow').classList.add('hidden');
+      document.getElementById('tapPromptText').classList.remove('hidden');
+
+      const btn = document.getElementById('interactiveGiftBtn');
+      const lid = document.getElementById('giftLid3D');
+      btn.disabled = false;
+      btn.classList.add('gift-idle-float');
+      btn.classList.remove('animate-gift-wobble');
+      lid.classList.remove('animate-lid-fly');
+    }
+
+    function triggerGiftUnboxing() {
+      if (state.isUnboxed || !state.activeBox) return;
+      state.isUnboxed = true;
+
+      const btn = document.getElementById('interactiveGiftBtn');
+      const lid = document.getElementById('giftLid3D');
+      const rays = document.getElementById('sunburstGlow');
+      const promptText = document.getElementById('tapPromptText');
+
+      btn.disabled = true;
+      btn.classList.remove('gift-idle-float');
+      btn.classList.add('animate-gift-wobble');
+      promptText.textContent = '✨ Unwrapping your surprise... ✨';
+
+      // Initial sleigh bells jingle
+      sfx.playSleighBellsJingle();
+
+      // Step 2: Lid pops off + golden burst + confetti + fanfare
+      setTimeout(() => {
+        btn.classList.remove('animate-gift-wobble');
+        lid.classList.add('animate-lid-fly');
+        rays.classList.remove('hidden');
+        triggerConfettiBurst();
+        sfx.playTriumphantFanfare();
+      }, 650);
+
+      // Step 3: Reveal Recipient Keepsake Card
+      setTimeout(() => {
+        document.getElementById('giftBoxStage').classList.add('hidden');
+        document.getElementById('unboxSubtitle').textContent = 'Here is your Secret Santa match for the exchange:';
+        document.getElementById('revealedRecipientStage').classList.remove('hidden');
+      }, 1500);
+    }
+
+    function replayCelebration() {
+      triggerConfettiBurst();
+      sfx.playTriumphantFanfare();
+    }
+
+    function hostOwnSecretSanta() {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      state.activeBox = null;
+      state.participants = [];
+      state.sealedLinks = [];
+      document.getElementById('unboxingView').classList.add('hidden');
+      document.getElementById('sealedLinksView').classList.add('hidden');
+      document.getElementById('setupView').classList.remove('hidden');
+      renderParticipantPills();
+      sfx.playSleighBellTap();
+    }
+
+    /**
+     * 8. VISUAL EFFECTS: FAIRY LIGHTS, SNOWFALL & CONFETTI CANVAS
+     */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const style = type === 'error'
+        ? 'bg-crimson-800/95 border-rose-400/50 text-white'
+        : 'bg-evergreen-900/95 border-gold-400/50 text-gold-200';
+      toast.className = `px-4 py-3 rounded-2xl border shadow-2xl text-xs sm:text-sm font-medium backdrop-blur-md transition-all duration-300 translate-y-2 opacity-0 ${style}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderFairyLights() {
+      const bar = document.getElementById('fairyLightsBar');
+      const palette = ['#ef4444', '#fbbf24', '#10b981', '#38bdf8', '#f472b6'];
+      const bulbCount = Math.max(12, Math.floor(window.innerWidth / 44));
+      bar.innerHTML = Array.from({ length: bulbCount }, (_, i) => {
+        const color = palette[i % palette.length];
+        return `
+          <div class="flex flex-col items-center">
+            <div class="w-0.5 h-2 bg-emerald-950"></div>
+            <div class="fairy-bulb w-2.5 h-3.5 rounded-full" style="background:${color}; box-shadow: 0 0 10px ${color};"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // HTML5 Canvas Snowfall & Confetti Engine
+    const snowCanvas = document.getElementById('snowCanvas');
+    const ctx = snowCanvas.getContext('2d');
+    let snowflakes = [];
+    let confettiParticles = [];
+
+    function resizeCanvas() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+    }
+
+    function initSnowflakes() {
+      resizeCanvas();
+      const count = Math.min(90, Math.floor((snowCanvas.width * snowCanvas.height) / 15000));
+      snowflakes = Array.from({ length: count }, () => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: 1.2 + Math.random() * 2.6,
+        vy: 0.45 + Math.random() * 1.05,
+        vx: (Math.random() - 0.5) * 0.45,
+        alpha: 0.35 + Math.random() * 0.55
+      }));
+    }
+
+    function triggerConfettiBurst() {
+      const colors = ['#fde047', '#fbbf24', '#ef4444', '#34d399', '#38bdf8', '#ffffff'];
+      const centerX = snowCanvas.width / 2;
+      const centerY = snowCanvas.height / 2;
+
+      for (let i = 0; i < 95; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 4 + Math.random() * 9.5;
+        confettiParticles.push({
+          x: centerX,
+          y: centerY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.8,
+          size: 5 + Math.random() * 6,
+          color: colors[i % colors.length],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 14,
+          life: 1.0
+        });
+      }
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+
+      // Render Falling Snow
+      for (const flake of snowflakes) {
+        flake.y += flake.vy;
+        flake.x += flake.vx + Math.sin(flake.y * 0.01) * 0.22;
+
+        if (flake.y > snowCanvas.height) {
+          flake.y = -6;
+          flake.x = Math.random() * snowCanvas.width;
+        }
+        if (flake.x > snowCanvas.width) flake.x = 0;
+        if (flake.x < 0) flake.x = snowCanvas.width;
+
+        ctx.beginPath();
+        ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${flake.alpha})`;
+        ctx.fill();
+      }
+
+      // Render Confetti Explosion
+      for (let i = confettiParticles.length - 1; i >= 0; i--) {
+        const p = confettiParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.22; // Gravity
+        p.vx *= 0.985;
+        p.rotation += p.vRot;
+        p.life -= 0.013;
+
+        if (p.life <= 0) {
+          confettiParticles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+
+    /**
+     * 9. HASH ROUTER & APP INITIALIZATION
+     */
+    function handleRouteFromHash() {
+      const hash = window.location.hash;
+      if (hash && hash.startsWith('#box=')) {
+        try {
+          const encoded = hash.slice('#box='.length);
+          const decoded = decodeBoxPayload(encoded);
+          if (decoded && typeof decoded.giver === 'string' && typeof decoded.receiver === 'string') {
+            renderPersonalUnboxingView(decoded);
+            return;
+          }
+        } catch (err) {
+          showToast('Invalid or damaged gift box link.', 'error');
+        }
+      }
+
+      // Default to Setup View
+      document.getElementById('unboxingView').classList.add('hidden');
+      document.getElementById('sealedLinksView').classList.add('hidden');
+      document.getElementById('setupView').classList.remove('hidden');
+      renderParticipantPills();
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      renderFairyLights();
+    });
+
+    window.addEventListener('hashchange', handleRouteFromHash);
+
+    window.onload = function () {
+      renderFairyLights();
+      initSnowflakes();
+      animateCanvas();
+      handleRouteFromHash();
+    };
+  </script>
+</body>
+</html>
